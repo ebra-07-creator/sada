@@ -300,6 +300,9 @@ details.res summary{font-size:13.5px}
 footer{font-size:12px}
 .empty{font-size:14px;padding:24px 10px}
 @media(max-width:600px){body.admin .brand{display:none}body.admin .top .nav a{padding:8px 10px;font-size:14px}}
+.mine{margin:10px auto 0;text-align:center;font-size:13px;color:#9FF0C9;background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.3);border-radius:12px;padding:7px 10px;max-width:420px}.mine span{color:var(--mute);font-size:12px}
+.sb b,.step output,.score span,.pr .sc b{font-variant-numeric:normal}
+.z{display:inline-block;transform:scale(1.9);transform-origin:center 60%}
 .lgl{display:grid;gap:6px}
 .lgr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 10px 8px 8px;border-radius:13px;background:#070B16;border:1px solid rgba(205,214,232,.1)}
 .lgn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -459,6 +462,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const AD="٠١٢٣٤٥٦٧٨٩";
 const ar=v=>String(v??"").replace(/\d/g,d=>AD[d]);
+const arZ=v=>{const t=ar(v);return t==="٠"?'<span class="z">٠</span>':t};
 const en=v=>String(v??"").replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 const TZ="Asia/Riyadh";
 const fD=ms=>ar(new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{weekday:"long",day:"numeric",month:"long",timeZone:TZ}).format(ms));
@@ -540,8 +544,8 @@ function renderHero(){const b=board();const ms=vis();
  const k=b[0];P.innerHTML=`<div class="king">${crown}<div class="lbl">ملك التوقعات</div><div class="nm">${esc(k.name)}</div><div class="pt"><span><b>${ar(k.pts)}</b> نقطة</span>${k.gp?`<span><b>${ar(k.gp)}</b> مشاركة</span>`:""}</div></div>
  `}
 
-function stLabel(s,m){return {open:`<span class="pill">التوقعات مفتوحة</span>`,soon:`<span class="pill wait">تفتح ${fDT(toMs(m.kickoff)-(+S.settings.openH||24)*3600e3)}</span>`,live:`<span class="pill off">المباراة جارية — أُغلق التوقع</span>`,closed:`<span class="pill off">التوقعات موقوفة</span>`,done:`<span class="pill done">انتهت</span>`}[s]}
-function vsHTML(m,score){return `<div class="vs"><div class="team">${esc(m.home)}</div><div class="score">${score?`<span>${ar(m.hs)}</span><span class="x">-</span><span>${ar(m.as)}</span>`:`<span class="x">ضد</span>`}</div><div class="team">${esc(m.away)}</div></div>
+function stLabel(s,m){return {open:`<span class="pill">التوقعات مفتوحة</span>`,soon:`<span class="pill wait">تفتح ${fDT(toMs(m.kickoff)-(+S.settings.openH||24)*3600e3)}</span>`,live:Date.now()<toMs(m.kickoff)+3*3600e3?`<span class="pill off">المباراة جارية — أُغلق التوقع</span>`:`<span class="pill wait">بانتظار اعتماد النتيجة</span>`,closed:`<span class="pill off">التوقعات موقوفة</span>`,done:`<span class="pill done">انتهت</span>`}[s]}
+function vsHTML(m,score){return `<div class="vs"><div class="team">${esc(m.home)}</div><div class="score">${score?`<span>${arZ(m.hs)}</span><span class="x">-</span><span>${arZ(m.as)}</span>`:`<span class="x">ضد</span>`}</div><div class="team">${esc(m.away)}</div></div>
  <div class="meta"><span>${fD(toMs(m.kickoff))}</span><span>${fT(toMs(m.kickoff))}</span>${m.channel?`<span>${esc(m.channel)}</span>`:""}${m.venue?`<span>${esc(m.venue)}</span>`:""}</div>`}
 const cnt=id=>S.preds.filter(p=>p.matchId===id).length;
 
@@ -551,17 +555,18 @@ function renderOpen(){const X=XP(),O=OP();
  const me=LS.get("sada_me",{});const L=$("#openList");
  if(!list.length){L.innerHTML=`<div class="card empty">لا توجد مباراة قادمة حالياً — تابع القروب لموعد المباراة القادمة</div>`;return}
  L.innerHTML=list.map(m=>{const s=state(m);return `<div class="card match" data-m="${esc(m.id)}"><div class="mtop"><span>${esc(m.comp||"")}</span>${stLabel(s,m)}</div>${vsHTML(m)}
-  <div class="count">${ar(cnt(m.id))} مشارك</div>
+  <div class="count">${ar(cnt(m.id))} مشارك</div>${s==="open"&&LS.get("sada_mine",{})[m.id]?`<div class="mine">توقعك المسجّل: <b>${esc(m.home)} ${ar(LS.get("sada_mine",{})[m.id].h)} – ${ar(LS.get("sada_mine",{})[m.id].a)} ${esc(m.away)}</b> <span>تقدر تعدّله</span></div>`:""}
   ${s==="open"?`<form class="pf" data-id="${esc(m.id)}">
    <div class="fld"><div class="lb"><span class="no">١</span>اسمك</div><input class="in" name="n" required maxlength="40" value="${esc(me.n||"")}" placeholder="اكتب اسمك كما في القروب" autocomplete="name"></div>
    <div class="fld"><div class="lb"><span class="no">٢</span>رقم جوالك</div><input class="in" name="p" required inputmode="tel" value="${esc(me.p||"")}" placeholder="05xxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></div>
    <div class="fld"><div class="lb"><span class="no">٣</span>توقعك للنتيجة</div>
-   <div class="steps"><div class="step">${esc(m.home)}<div><button type="button" data-d="h" data-v="1" aria-label="زيادة">+</button><output data-o="h">٠</output><button type="button" data-d="h" data-v="-1" aria-label="نقص">−</button></div></div>
-   <div class="step">${esc(m.away)}<div><button type="button" data-d="a" data-v="1" aria-label="زيادة">+</button><output data-o="a">٠</output><button type="button" data-d="a" data-v="-1" aria-label="نقص">−</button></div></div></div></div>
+   <div class="steps"><div class="step">${esc(m.home)}<div><button type="button" data-d="h" data-v="1" aria-label="زيادة">+</button><output data-o="h"><span class="z">٠</span></output><button type="button" data-d="h" data-v="-1" aria-label="نقص">−</button></div></div>
+   <div class="step">${esc(m.away)}<div><button type="button" data-d="a" data-v="1" aria-label="زيادة">+</button><output data-o="a"><span class="z">٠</span></output><button type="button" data-d="a" data-v="-1" aria-label="نقص">−</button></div></div></div></div>
    <button class="btn">اعتمد توقّعي</button><div class="msg"></div>
    <div class="note">رقم جوالك لا يظهر لأحد، ويحفظ نقاطك. تقدر تعدّل توقعك إلى صافرة البداية، وبعدها يُقفل التوقع.</div></form>`:""}</div>`}).join("");
  $$("form.pf").forEach(f=>{const v={h:0,a:0};f._v=v;
-  f.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=b.dataset.d;v[d]=Math.max(0,Math.min(20,v[d]+ +b.dataset.v));f._dirty=1;f.querySelector(`[data-o=${d}]`).textContent=ar(v[d])});
+  {const mine=LS.get("sada_mine",{})[f.dataset.id];if(mine){v.h=+mine.h||0;v.a=+mine.a||0;f.querySelector("[data-o=h]").innerHTML=arZ(v.h);f.querySelector("[data-o=a]").innerHTML=arZ(v.a)}}
+  f.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=b.dataset.d;v[d]=Math.max(0,Math.min(20,v[d]+ +b.dataset.v));f._dirty=1;f.querySelector(`[data-o=${d}]`).innerHTML=arZ(v[d])});
   f.onsubmit=e=>{e.preventDefault();submitPred(f)}})}
 
 async function submitPred(f){const msg=f.querySelector(".msg"),btn=f.querySelector(".btn");const m=S.matches.find(x=>x.id===f.dataset.id);
@@ -573,18 +578,18 @@ async function submitPred(f){const msg=f.querySelector(".msg"),btn=f.querySelect
  try{const pid=await hash(ph);const id=m.id+"_"+pid;const v=f._v;
   await Store.put("preds",id,{matchId:m.id,pid,name,h:v.h,a:v.a,at:"__now"});
   try{await Store.put("phones",id,{phone:ph,name,matchId:m.id})}catch(e){}
-  LS.set("sada_me",{n:name,p:f.p.value});f._dirty=0;msg.className="msg ok";msg.textContent="تم تسجيل توقعك ✓";
+  LS.set("sada_me",{n:name,p:f.p.value});f._dirty=0;{const mp=LS.get("sada_mine",{});mp[m.id]={h:v.h,a:v.a};LS.set("sada_mine",mp)}try{document.activeElement&&document.activeElement.blur()}catch(e){}setTimeout(()=>{if(!busy())renderOpen()},400);msg.className="msg ok";msg.textContent="تم تسجيل توقعك ✓";
   showPredImage({name,h:v.h,a:v.a,at:Date.now()},m)}
  catch(e){console.warn(e);msg.className="msg err";msg.textContent="تعذّر الحفظ — قد تكون التوقعات أُغلقت. حاول مرة ثانية"}
  btn.disabled=false}
 
-function currentMatch(){const ms=vis().filter(m=>!isDone(m)&&["open","live","closed"].includes(state(m))).sort((a,b)=>toMs(a.kickoff)-toMs(b.kickoff));return ms[0]}
+function currentMatch(){const now=Date.now(),ms=vis().filter(m=>!isDone(m)).sort((a,b)=>toMs(a.kickoff)-toMs(b.kickoff));return ms.find(m=>state(m)==="open")||ms.find(m=>["live","closed"].includes(state(m))&&now<toMs(m.kickoff)+3*3600e3)}
 function predRows(m,admin){const ps=S.preds.filter(p=>p.matchId===m.id).sort((a,b)=>toMs(a.at)-toMs(b.at));
  if(!ps.length)return `<div class="empty">لا توجد توقعات بعد</div>`;const ph=Object.fromEntries(S.phones.map(x=>[x.id,x.phone]));
  return `<div class="plist">${ps.map(p=>{const x=pts(p,m);const c=x===null?"":x>0?"hit":"";
   return `<div class="pr ${c}"><div><div class="who">${esc(p.name)}</div><div class="tm">${toMs(p.at)?"سجّل "+fDT(toMs(p.at)):""}${admin&&ph[p.id]?" | "+ar("0"+ph[p.id]):""}</div></div>
   <div>${x!==null?`<span class="g">${x?"+"+ar(x):""}</span>`:""}</div>
-  <div style="display:flex;gap:6px;align-items:center"><span class="sc"><b>${ar(p.h)}</b><i>–</i><b>${ar(p.a)}</b></span>${admin?`<button class="btn ghost sm" data-ep="${esc(p.id)}">تعديل</button><button class="btn red sm" data-dp="${esc(p.id)}">حذف</button>`:""}</div></div>`}).join("")}</div>`}
+  <div style="display:flex;gap:6px;align-items:center"><span class="sc"><b>${arZ(p.h)}</b><i>–</i><b>${arZ(p.a)}</b></span>${admin?`<button class="btn ghost sm" data-ep="${esc(p.id)}">تعديل</button><button class="btn red sm" data-dp="${esc(p.id)}">حذف</button>`:""}</div></div>`}).join("")}</div>`}
 function renderToday(){const m=currentMatch();const B=$("#todayBox"),T=$("#todayTools");
  $("#today").hidden=!m||hid("today");if(!m){B.innerHTML="";T.innerHTML="";return}
  B.innerHTML=`<div class="card"><div class="mtop"><span>${esc(m.comp||"")}</span>${stLabel(state(m),m)}</div>${vsHTML(m,isDone(m))}<div class="count">${ar(cnt(m.id))} مشارك</div>${predRows(m)}</div>`;
@@ -595,7 +600,7 @@ function renderBoard(){const b=board();const t=$("#boardTbl");const me=LS.get("s
 const ICN={users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg>',ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M21 10.5l-6-1.3M3 10.5l6-1.3M7 19.5l3.1-6.7M17 19.5l-3.1-6.7"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/></svg>',cal:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>'};
 function resCard(m,full){const ps=S.preds.filter(p=>p.matchId===m.id);const win=ps.filter(p=>pts(p,m)>0);
  return `<div class="card"><div class="rc-h"><span>${esc(m.comp||"")}</span><span>${fD(toMs(m.kickoff))}</span></div>
-  <div class="sbd"><div class="tm">${esc(m.home)}</div><div class="sb"><b>${ar(m.hs)}</b><i>–</i><b>${ar(m.as)}</b></div><div class="tm">${esc(m.away)}</div></div>
+  <div class="sbd"><div class="tm">${esc(m.home)}</div><div class="sb"><b>${arZ(m.hs)}</b><i>–</i><b>${arZ(m.as)}</b></div><div class="tm">${esc(m.away)}</div></div>
   <div class="rs"><div><i>${ICN.users}</i><b>${ar(ps.length)}</b><span>مشارك</span></div><div><i>${ICN.check}</i><b>${ar(win.length)}</b><span>توقع صحيح</span></div></div>
   ${win.length?`<div class="chips"><span class="lbl">الفائزون بالنقطة:</span>${win.map(p=>`<span class="chip">${esc(p.name)}</span>`).join("")}</div>`:(ps.length?`<p class="note" style="text-align:center;margin:12px 0 0">لا أحد أصاب هذه المرة</p>`:"")}
   ${ps.length?`<details class="res"><summary>عرض كل التوقعات</summary>${predRows(m)}</details>`:""}
@@ -631,7 +636,7 @@ async function showPredImage(p,m){await fontsReady();const W=1080,H=1350;const [
  logoAt(x,W/2-110,90,220);txt(x,"ملك التوقعات",W/2,400,"900 64px Alexandria","#fff");txt(x,m.comp||"",W/2,460,"600 32px 'IBM Plex Sans Arabic'","#AFC4F5",900);
  x.fillStyle="rgba(255,255,255,.07)";rr(x,90,520,W-180,380,36);x.fill();x.strokeStyle="rgba(120,165,255,.5)";x.lineWidth=2;x.stroke();
  txt(x,m.home,W-270,620,"800 44px Alexandria","#fff",340);txt(x,m.away,270,620,"800 44px Alexandria","#fff",340);
- txt(x,ar(p.h),W-270,800,"900 150px Alexandria","#fff");txt(x,ar(p.a),270,800,"900 150px Alexandria","#fff");txt(x,"-",W/2,780,"800 90px Alexandria","#7FA2F0");
+ const dg=(n,X)=>{if(+n===0){x.fillStyle="#fff";x.beginPath();x.arc(X,745,17,0,7);x.fill()}else txt(x,ar(n),X,800,"900 150px Alexandria","#fff")};dg(p.h,W-270);dg(p.a,270);txt(x,"-",W/2,780,"800 90px Alexandria","#7FA2F0");
  txt(x,"توقّع",W/2,980,"600 34px 'IBM Plex Sans Arabic'","#AFC4F5");txt(x,p.name,W/2,1060,"900 72px Alexandria","#E9EEF6",900);
  txt(x,"المباراة: "+fD(toMs(m.kickoff))+" | "+fT(toMs(m.kickoff)),W/2,1128,"600 28px 'IBM Plex Sans Arabic'","#AFC0E2",940);
  x.fillStyle="rgba(230,236,246,.08)";rr(x,170,1160,W-340,96,22);x.fill();x.strokeStyle="rgba(230,236,246,.45)";x.lineWidth=2;x.stroke();
