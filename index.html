@@ -303,6 +303,14 @@ footer{font-size:12px}
 .mine{margin:10px auto 0;text-align:center;font-size:13px;color:#9FF0C9;background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.3);border-radius:12px;padding:7px 10px;max-width:420px}.mine span{color:var(--mute);font-size:12px}
 .sb b,.step output,.score span,.pr .sc b{font-variant-numeric:normal}
 .z{display:inline-block;transform:scale(1.9);transform-origin:center 60%}
+.nh{font:700 17px Alexandria;margin:22px 0 10px;color:#E6EBF3}
+.nlist{display:grid;gap:8px}
+.nrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 12px;padding:12px 14px;border-radius:16px;border:1px solid transparent;background:var(--panel) padding-box,var(--frame) border-box}
+.nt b{display:block;font:700 15.5px Alexandria;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nt b i{font-style:normal;color:var(--mute);font-weight:500}
+.nt span{font-size:12px;color:var(--mute)}
+.nd{text-align:left;font-size:12.5px;color:var(--ice);display:grid}.nd .nk{font-weight:600}
+.no2{grid-column:1/-1;font-size:12px;color:var(--mute);border-top:1px dashed rgba(205,214,232,.15);padding-top:7px;margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.no2 b{color:#9FF0C9;font-weight:600}
 .lgl{display:grid;gap:6px}
 .lgr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 10px 8px 8px;border-radius:13px;background:#070B16;border:1px solid rgba(205,214,232,.1)}
 .lgn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -329,6 +337,7 @@ footer{font-size:12px}
  <section class="band" id="predict" style="padding-top:22px"><div class="wrap">
   <div class="sh"><div><h2>سجّل توقعك</h2><div id="rulesTxt" class="rules"></div></div></div>
   <div class="mgrid" id="openList"></div>
+  <div id="nextList"></div>
  </div></section>
  <section class="band" id="last"><div class="wrap">
   <div class="sh"><div><h2>نتيجة آخر مباراة</h2></div><div class="tools" id="lastTools"></div></div>
@@ -552,6 +561,8 @@ const cnt=id=>S.preds.filter(p=>p.matchId===id).length;
 function renderOpen(){const X=XP(),O=OP();
  $("#rulesTxt").innerHTML=`<span class="rchip">نقطة <b>${ar(OP()||XP())}</b> لكل توقع صحيح</span><span class="rchip">يُقفل مع صافرة البداية</span>`;
  const up=vis().filter(m=>!isDone(m)&&toMs(m.kickoff)>Date.now()).sort((a,b)=>toMs(a.kickoff)-toMs(b.kickoff));let list=up.filter(m=>state(m)==="open");if(!list.length)list=up.slice(0,1);
+ {const rest=up.filter(m=>!list.includes(m));const N=$("#nextList");const oh=(+S.settings.openH||24)*3600e3;
+  N.innerHTML=rest.length?`<h3 class="nh">المباريات القادمة</h3><div class="nlist">${rest.map(m=>`<div class="nrow"><div class="nt"><b>${esc(m.home)} <i>×</i> ${esc(m.away)}</b><span>${esc(m.comp||"")}</span></div><div class="nd"><span class="nk">${fD(toMs(m.kickoff))}</span><span>${fT(toMs(m.kickoff))}</span></div><div class="no2">${m.mode==="closed"?"التوقع موقوف":m.mode==="open"?"مفتوح الآن":`يفتح التوقع<b>${fDT(toMs(m.kickoff)-oh)}</b>`}</div></div>`).join("")}</div>`:""}
  const me=LS.get("sada_me",{});const L=$("#openList");
  if(!list.length){L.innerHTML=`<div class="card empty">لا توجد مباراة قادمة حالياً — تابع القروب لموعد المباراة القادمة</div>`;return}
  L.innerHTML=list.map(m=>{const s=state(m);return `<div class="card match" data-m="${esc(m.id)}"><div class="mtop"><span>${esc(m.comp||"")}</span>${stLabel(s,m)}</div>${vsHTML(m)}
