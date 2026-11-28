@@ -528,6 +528,7 @@ function board(){const map={};const key=p=>p.pid||("n:"+p.name.trim());
   const r=map[k]=map[k]||{name:p.name,pts:0,ex:0,gp:0,last:0};const x=pts(p,m);r.pts+=x;r.gp++;if(x>0)r.ex++;
   if(toMs(p.at)>r.last){r.last=toMs(p.at);r.name=p.name}}
  for(const l of S.legacy){let k=l.pid&&map[l.pid]?l.pid:null;if(!k){const nn=normName(l.name);k=Object.keys(map).find(x=>normName(map[x].name)===nn)||l.pid||("n:"+nn)}const r=map[k]=map[k]||{name:l.name,pts:0,ex:0,gp:0,last:0};r.pts+=+l.pts||0;r.ex+=+l.ex||0;r.gp+=+l.gp||0}
+ {const byName={};for(const k of Object.keys(map)){const nn=normName(map[k].name);if(byName[nn]&&byName[nn]!==k){const t=map[byName[nn]],r=map[k];t.pts+=r.pts;t.ex+=r.ex;t.gp+=r.gp;if(r.last>t.last){t.last=r.last;t.name=r.name}delete map[k]}else byName[nn]=k}}
  return Object.values(map).sort((a,b)=>b.pts-a.pts||b.ex-a.ex||b.gp-a.gp||a.name.localeCompare(b.name,"ar"))}
 const crown=`<svg class="crown" viewBox="0 0 74 54" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C3CCDB"/><stop offset="1" stop-color="#7F8BA3"/></linearGradient></defs><path d="M6 18l15 13L37 6l16 25 15-13-6 29H12z" fill="url(#cg)"/><rect x="12" y="44" width="50" height="7" rx="2" fill="url(#cg)"/><circle cx="6" cy="16" r="4" fill="#F4F7FC"/><circle cx="37" cy="5" r="4.5" fill="#F4F7FC"/><circle cx="68" cy="16" r="4" fill="#F4F7FC"/><circle cx="37" cy="33" r="4" fill="#2F6BFF"/></svg>`;
 
