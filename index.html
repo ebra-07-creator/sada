@@ -247,6 +247,58 @@ body{background:#04060C;background-image:radial-gradient(1000px 560px at 50% -16
  .top .wrap{height:58px}
  .box{padding:18px;border-radius:22px}
 }
+
+/* ===== ضبط الخطوط والأحجام (سلّم موحّد) ===== */
+body{font-size:15px;line-height:1.6}
+.top .wrap{height:60px}
+.top img{width:38px;height:38px;border-radius:11px}
+.brand{font:800 17px Alexandria}
+.hero{padding:22px max(4vw,16px) 8px}
+.hero h1{font:800 clamp(28px,6vw,40px)/1.15 Alexandria}
+.sline{font-size:13.5px;margin-top:6px}.sline span{font-size:15px}
+section.band{padding:26px 0}
+.sh{margin-bottom:14px;align-items:center}
+.sh h2{font:700 clamp(20px,4.6vw,26px)/1.2 Alexandria;display:flex;align-items:center;gap:10px}
+.sh h2::before{content:"";width:4px;height:.95em;border-radius:4px;background:var(--sil);flex:none}
+.sh p{font-size:13.5px}
+.rules{margin-top:10px}.rchip{font-size:12px;padding:4px 10px}
+.card{padding:18px;border-radius:20px}
+.mtop,.rc-h{font-size:12.5px}
+.pill{font-size:12px;padding:3px 10px}
+.vs{margin:16px 0 8px;gap:10px}
+.team{font:800 clamp(18px,4.4vw,22px)/1.3 Alexandria}
+.score{font-size:34px}.score .x{font-size:15px;font-weight:600}
+.meta{font-size:13px;gap:2px 12px;margin-bottom:4px}
+.count{display:table;margin:8px auto 0;font-size:12.5px;color:var(--mute);padding:3px 12px;border-radius:99px;background:#070B16;border:1px solid rgba(205,214,232,.1)}
+.pf{gap:14px!important}
+.pf .lb{font:700 15px Alexandria}
+.pf .no{width:24px;height:24px;font-size:12px}
+.pf .in{min-height:52px;font-size:17px;border-radius:14px}
+.step{font:700 14px Alexandria}
+.step button{width:44px;height:44px;font-size:20px}
+.step output{font-size:28px}
+.pf .btn{min-height:54px;font-size:17px}
+.note{font-size:12.5px;line-height:1.7}
+.sbd{margin:16px 0 14px}.sbd .tm{font:800 clamp(16px,4vw,20px)/1.3 Alexandria}
+.sb{padding:6px 14px}.sb b{font-size:36px}.sb i{font-size:18px}
+.rs div{padding:9px 4px}.rs b{font-size:19px}.rs span{font-size:12px}
+.chip{font-size:13px;padding:4px 11px}.chips .lbl{font-size:12.5px}
+details.res summary{font-size:13.5px}
+.pr{padding:8px 12px}.pr .who{font-size:14.5px}.pr .tm{font-size:11.5px}.pr .sc{font-size:16px}
+.king{padding:24px 18px 20px;margin-top:16px;border-radius:22px}
+.king .crown{width:56px;height:41px}
+.king .lbl{font-size:12.5px}
+.king .nm{font-size:clamp(26px,7vw,36px);margin:4px 0 6px}
+.king .pt{font-size:13.5px;gap:16px}.king .pt b{font-size:17px}
+.tbl{font-size:14.5px}.tbl th{font-size:12px}.tbl td{padding:11px 6px}
+.rk{width:28px;height:28px;font-size:13px;border-radius:9px}
+.pts{font-size:16px}
+.btn.sm{min-height:36px;font-size:13px;padding:0 12px}
+.tabbar a{font-size:11px}
+.tabbar svg{width:22px;height:22px}
+.tabbar a.mid svg{width:40px;height:40px}
+footer{font-size:12px}
+.empty{font-size:14px;padding:24px 10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -303,13 +355,15 @@ body{background:#04060C;background-image:radial-gradient(1000px 560px at 50% -16
   <form id="loginF" style="display:grid;gap:10px">
    <input class="in" id="lgE" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
    <input class="in" id="lgP" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-   <button class="btn">دخول</button><div class="msg err" id="lgM"></div>
+   <button class="btn" id="lgBtn">دخول</button><div class="msg err" id="lgM"></div>
+   <button type="button" class="btn ghost sm" id="lgMode">مشرف مساعد جديد؟ أنشئ حسابك</button>
+   <button type="button" class="btn ghost sm" id="lgOut" hidden>تسجيل خروج</button>
   </form>
  </div>
  <div id="adminBox" hidden>
   <div class="sh"><div><h2>لوحة الإدارة</h2><p>تحكّم كامل بالمباريات والتوقعات والمنشورات</p></div></div>
   <div class="atabs" id="atabs">
-   <button data-t="m" class="on">المباريات</button><button data-t="add">إضافة مباراة</button><button data-t="bulk">جدول المباريات</button><button data-t="post">المنشور</button><button data-t="legacy">النقاط السابقة</button><button data-t="vis">إظهار وإخفاء</button><button data-t="set">الإعدادات</button>
+   <button data-t="m" class="on">المباريات</button><button data-t="add">إضافة مباراة</button><button data-t="bulk">جدول المباريات</button><button data-t="post">المنشور</button><button data-t="legacy">النقاط السابقة</button><button data-t="vis">إظهار وإخفاء</button><button data-t="mods">المشرفين</button><button data-t="set">الإعدادات</button>
   </div>
   <div class="ap on" id="ap-m"></div>
   <div class="ap" id="ap-add"><div class="card">
@@ -344,7 +398,7 @@ body{background:#04060C;background-image:radial-gradient(1000px 560px at 50% -16
   </div></div>
   <div class="ap" id="ap-legacy"><div class="card">
    <h3 style="margin:0 0 6px">نقاط سابقة (قبل الموقع)</h3>
-   <p class="note" style="margin:0 0 10px">تنضاف لنقاط العضو في الترتيب. اكتب رقم الجوال نفسه اللي يسجل فيه العضو عشان تنضم نقاطه، أو اتركه فاضي ويُربط بالاسم.</p>
+   <p class="note" style="margin:0 0 10px">تنضاف لنقاط العضو في الترتيب وتنربط باسمه، فلازم العضو يسجل توقعاته بنفس الاسم. أو اكتب رقم جواله هنا عشان تنربط بالرقم.</p>
    <form id="lf" class="grid3">
     <input type="hidden" id="lfId">
     <label class="f">الاسم<input class="in" id="lfN" required></label>
@@ -360,6 +414,12 @@ body{background:#04060C;background-image:radial-gradient(1000px 560px at 50% -16
    <h3 style="margin:0 0 6px">إظهار وإخفاء أقسام الموقع</h3>
    <p class="note" style="margin:0 0 14px">أي قسم تطفيه يختفي عن الأعضاء فوراً. لإخفاء مباراة معيّنة استخدم زر «إخفاء» في تبويب المباريات، وللمنشور استخدم خيار «إظهار المنشور الآن».</p>
    <div id="visList" style="display:grid;gap:8px"></div>
+  </div></div>
+  <div class="ap" id="ap-mods"><div class="card">
+   <h3 style="margin:0 0 6px">المشرفين المساعدين</h3>
+   <p class="note" style="margin:0 0 12px">المشرف المساعد يقدر يضيف المباريات ويعتمد النتائج ويعدل التوقعات والمنشور. الطريقة: أضف إيميله هنا، وهو يفتح «الإدارة» من الموقع ويضغط «أنشئ حسابك» بنفس الإيميل.</p>
+   <form id="modF" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label class="f" style="flex:1;min-width:200px">إيميل المشرف<input class="in" id="modE" type="email" dir="ltr" required></label><button class="btn">إضافة</button></form>
+   <div class="msg" id="modM"></div><div id="modList" style="display:grid;gap:8px;margin-top:12px"></div>
   </div></div>
   <div class="ap" id="ap-set"><div class="card">
    <h3 style="margin:0 0 12px">إعدادات المسابقة</h3>
@@ -415,18 +475,19 @@ const FIX=[
  ["2026-12-21","17:45","الرياض","الهلال","دوري روشن السعودي","قنوات SSC","ملعب الأمير فيصل بن فهد"]];
 const fxId=f=>"fx"+f[0].replace(/-/g,"")+"-"+(f[2]==="الهلال"?"h":"a");
 const fxDoc=f=>({id:fxId(f),home:f[2],away:f[3],comp:f[4],kickoff:new Date(f[0]+"T"+f[1]+":00+03:00").getTime(),channel:f[5],venue:f[6],mode:"auto"});
+const SEED_LEGACY=[["تركي الحارثي",5],["بكري الضمدي",3],["اسامة التميمي",3],["طارق الشيخ",2],["نواف الدحوم",2],["ابراهيم نجمي",2],["سعد الدوسري",2],["سعود محمد",1],["سعود الجهمي",1],["حسن عامري",1],["ابوراكان الشعيل",1],["ابوسلطانة",1],["عمر مشهور",1],["ابراهيم عتين",1],["عبدالعزيز نجمي",1],["جفين القحطاني",1],["ابوعادل العتيبي",1]];
 function demoStore(){
  document.getElementById("demoBar").hidden=false;
  let db=LS.get("sada_demo4",null);
  if(!db){const now=Date.now(),H=3600e3,D=24*H;
-  db={matches:FIX.map(fxDoc),preds:[],posts:[{id:"main",title:"أهلاً بجماهير الزعيم 💙",body:"مسابقة ملك التوقعات صارت إلكترونية!\nسجّل توقعك قبل بداية المباراة، وتابع ترتيبك أول بأول.",active:true,at:now}],legacy:[],phones:[],settings:[{id:"main",exact:1,outcome:1,openH:24,season:"موسم ٢٠٢٦–٢٠٢٧"}]};
+  db={matches:FIX.map(fxDoc),preds:[],posts:[{id:"main",title:"أهلاً بجماهير الزعيم 💙",body:"مسابقة ملك التوقعات صارت إلكترونية!\nسجّل توقعك قبل بداية المباراة، وتابع ترتيبك أول بأول.",active:true,at:now}],legacy:[],phones:[],admins:[],settings:[{id:"main",exact:1,outcome:1,openH:24,season:"موسم ٢٠٢٦–٢٠٢٧"}]};
   LS.set("sada_demo4",db)}
  const subs={};const fire=c=>(subs[c]||[]).forEach(f=>f(db[c].map(x=>({...x}))));
  return {demo:true,watch(c,cb){(subs[c]=subs[c]||[]).push(cb);setTimeout(()=>cb(db[c].map(x=>({...x}))),0)},
   async put(c,id,data,merge){const i=db[c].findIndex(x=>x.id===id);const at=data.at==="__now"?Date.now():data.at;const v={...(merge&&i>=0?db[c][i]:{}),...data,id};if(data.at!==undefined)v.at=at;if(i>=0)db[c][i]=v;else db[c].push(v);LS.set("sada_demo4",db);fire(c)},
   async del(c,id){db[c]=db[c].filter(x=>x.id!==id);LS.set("sada_demo4",db);fire(c)},
-  async login(){return true},async logout(){},onAuth(cb){cb(LS.get("sada_demo_admin",false));this._a=cb},
-  async loginDemo(){LS.set("sada_demo_admin",true);this._a&&this._a(true)},async logoutDemo(){LS.set("sada_demo_admin",false);this._a&&this._a(false)}};
+  async login(){return true},async logout(){},onAuth(cb){cb(LS.get("sada_demo_admin",false)?"owner":false,"");this._a=cb},async signup(){},
+  async loginDemo(){LS.set("sada_demo_admin",true);this._a&&this._a("owner")},async logoutDemo(){LS.set("sada_demo_admin",false);this._a&&this._a(false)}};
 }
 function loadScript(src){return new Promise((r,j)=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
 async function fbStore(cfg){
@@ -438,7 +499,8 @@ async function fbStore(cfg){
   async put(c,id,data,merge){const d={...data};if(d.at==="__now")d.at=firebase.firestore.FieldValue.serverTimestamp();return fs.collection(c).doc(id).set(d,{merge:!!merge})},
   async del(c,id){return fs.collection(c).doc(id).delete()},
   async login(e,p){await au.signInWithEmailAndPassword(e,p)},async logout(){await au.signOut()},
-  onAuth(cb){au.onAuthStateChanged(u=>cb(!!u&&(!window.ADMIN_EMAIL||u.email===window.ADMIN_EMAIL)))}};
+  async signup(e,p){await au.createUserWithEmailAndPassword(e,p)},
+  onAuth(cb){au.onAuthStateChanged(async u=>{if(!u)return cb(false,"");const em=(u.email||"").toLowerCase();if(em===String(window.ADMIN_EMAIL).toLowerCase())return cb("owner",em);try{const d=await fs.collection("admins").doc(em).get();cb(d.exists?"admin":false,em)}catch(e){cb(false,em)}})}};
 }
 
 /* ========== المنطق ========== */
@@ -451,12 +513,13 @@ const XP=()=>+(S.settings.exact??1),OP=()=>+(S.settings.outcome??1);
 function pts(p,m){if(!isDone(m))return null;const X=XP(),O=OP();
  if(+p.h===+m.hs&&+p.a===+m.as)return X;if(sign(+p.h,+p.a)===sign(+m.hs,+m.as))return O;return 0}
 const vis=()=>S.matches.filter(m=>!m.hidden);
+const normName=n=>String(n||"").trim().replace(/\s+/g," ").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/^ابو /,"ابو");
 function board(){const map={};const key=p=>p.pid||("n:"+p.name.trim());
  const ms=Object.fromEntries(vis().map(m=>[m.id,m]));
  for(const p of S.preds){const m=ms[p.matchId];if(!m||!isDone(m))continue;const k=key(p);
   const r=map[k]=map[k]||{name:p.name,pts:0,ex:0,gp:0,last:0};const x=pts(p,m);r.pts+=x;r.gp++;if(x>0)r.ex++;
   if(toMs(p.at)>r.last){r.last=toMs(p.at);r.name=p.name}}
- for(const l of S.legacy){const k=l.pid||("n:"+String(l.name).trim());const r=map[k]=map[k]||{name:l.name,pts:0,ex:0,gp:0,last:0};r.pts+=+l.pts||0;r.ex+=+l.ex||0;r.gp+=+l.gp||0}
+ for(const l of S.legacy){let k=l.pid&&map[l.pid]?l.pid:null;if(!k){const nn=normName(l.name);k=Object.keys(map).find(x=>normName(map[x].name)===nn)||l.pid||("n:"+nn)}const r=map[k]=map[k]||{name:l.name,pts:0,ex:0,gp:0,last:0};r.pts+=+l.pts||0;r.ex+=+l.ex||0;r.gp+=+l.gp||0}
  return Object.values(map).sort((a,b)=>b.pts-a.pts||b.ex-a.ex||b.gp-a.gp||a.name.localeCompare(b.name,"ar"))}
 const crown=`<svg class="crown" viewBox="0 0 74 54" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C3CCDB"/><stop offset="1" stop-color="#7F8BA3"/></linearGradient></defs><path d="M6 18l15 13L37 6l16 25 15-13-6 29H12z" fill="url(#cg)"/><rect x="12" y="44" width="50" height="7" rx="2" fill="url(#cg)"/><circle cx="6" cy="16" r="4" fill="#F4F7FC"/><circle cx="37" cy="5" r="4.5" fill="#F4F7FC"/><circle cx="68" cy="16" r="4" fill="#F4F7FC"/><circle cx="37" cy="33" r="4" fill="#2F6BFF"/></svg>`;
 
@@ -465,7 +528,7 @@ function renderHero(){const b=board();const ms=vis();
  $("#stM").textContent=ar(ms.filter(isDone).length);$("#stT").textContent=ar(S.preds.length);
  
  const P=$("#podium");if(!b.length){P.innerHTML=`<div class="king"><div class="lbl">العرش ينتظر ملكه</div><div class="nm">كن أول المتوقعين</div></div>`;return}
- const k=b[0];P.innerHTML=`<div class="king">${crown}<div class="lbl">ملك التوقعات</div><div class="nm">${esc(k.name)}</div><div class="pt"><span><b>${ar(k.pts)}</b> نقطة</span><span><b>${ar(k.gp)}</b> مشاركة</span></div></div>
+ const k=b[0];P.innerHTML=`<div class="king">${crown}<div class="lbl">ملك التوقعات</div><div class="nm">${esc(k.name)}</div><div class="pt"><span><b>${ar(k.pts)}</b> نقطة</span>${k.gp?`<span><b>${ar(k.gp)}</b> مشاركة</span>`:""}</div></div>
  `}
 
 function stLabel(s,m){return {open:`<span class="pill">التوقعات مفتوحة</span>`,soon:`<span class="pill wait">تفتح ${fDT(toMs(m.kickoff)-(+S.settings.openH||24)*3600e3)}</span>`,live:`<span class="pill off">المباراة جارية — أُغلق التوقع</span>`,closed:`<span class="pill off">التوقعات موقوفة</span>`,done:`<span class="pill done">انتهت</span>`}[s]}
@@ -519,7 +582,7 @@ function renderToday(){const m=currentMatch();const B=$("#todayBox"),T=$("#today
  T.innerHTML=`<button class="btn ghost sm" id="todayImg">صورة التوقعات</button>`;$("#todayImg").onclick=()=>matchImage(m)}
 function renderBoard(){const b=board();const t=$("#boardTbl");const me=LS.get("sada_me",{});
  if(!b.length){t.innerHTML=`<tr><td class="empty">يبدأ الترتيب بعد أول نتيجة</td></tr>`;return}
- t.innerHTML=`<thead><tr><th class="n">#</th><th>الاسم</th><th class="n">النقاط</th><th class="n">مشاركات</th></tr></thead><tbody>${b.map((r,i)=>`<tr class="${me.n&&me.n.trim()===r.name?"me":""}"><td class="n"><span class="rk ${i===0?"g":i<5?"t":""}">${ar(i+1)}</span></td><td>${esc(r.name)}</td><td class="n pts">${ar(r.pts)}</td><td class="n">${ar(r.gp)}</td></tr>`).join("")}</tbody>`}
+ t.innerHTML=`<thead><tr><th class="n">#</th><th>الاسم</th><th class="n">النقاط</th><th class="n">مشاركات</th></tr></thead><tbody>${b.map((r,i)=>`<tr class="${me.n&&me.n.trim()===r.name?"me":""}"><td class="n"><span class="rk ${i===0?"g":i<5?"t":""}">${ar(i+1)}</span></td><td>${esc(r.name)}</td><td class="n pts">${ar(r.pts)}</td><td class="n">${r.gp?ar(r.gp):"–"}</td></tr>`).join("")}</tbody>`}
 const ICN={users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg>',ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M21 10.5l-6-1.3M3 10.5l6-1.3M7 19.5l3.1-6.7M17 19.5l-3.1-6.7"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/></svg>',cal:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>'};
 function resCard(m,full){const ps=S.preds.filter(p=>p.matchId===m.id);const win=ps.filter(p=>pts(p,m)>0);
  return `<div class="card"><div class="rc-h"><span>${esc(m.comp||"")}</span><span>${fD(toMs(m.kickoff))}</span></div>
@@ -587,21 +650,29 @@ async function boardImage(){await fontsReady();const b=board().slice(0,10);const
  if(!b.length)txt(x,"يبدأ الترتيب بعد أول نتيجة",W/2,600,"700 36px Alexandria","#CFE0FF");
  txt(x,"#صدى_الهلال",W/2,H-70,"700 30px Alexandria","#6F8FD8");showImg(c,"ترتيب-ملك-التوقعات","صورة الترتيب جاهزة")}
 function showImg(c,name,title){const url=c.toDataURL("image/png");
- openMod(`<h3>${esc(title)}</h3><img class="prev" src="${url}" alt="${esc(title)}"><div class="tools"><a class="btn" id="dl" href="${url}" download="${esc(name)}.png">تحميل الصورة</a><button class="btn ghost" data-close>إغلاق</button></div><p class="note" id="dlTip">على الجوال تقدر تضغط مطوّلاً على الصورة وتختار «حفظ الصورة».</p>`);
+ openMod(`<h3>${esc(title)}</h3><img class="prev" src="${url}" alt="${esc(title)}"><div class="tools"><button class="btn" id="shr" hidden>مشاركة / حفظ الصورة</button><a class="btn" id="dl" href="${url}" download="${esc(name)}.png">تحميل الصورة</a><button class="btn ghost" data-close>إغلاق</button></div><p class="note" id="dlTip">على الجوال تقدر تضغط مطوّلاً على الصورة وتختار «حفظ الصورة».</p>`);
+ (async()=>{try{const blob=await (await fetch(url)).blob();const file=new File([blob],name.replace(/[^\w\u0600-\u06FF-]+/g,"-")+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){const b=$("#shr");b.hidden=false;$("#dl").classList.add("ghost");b.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){}}}}catch(e){}})();
  $("#dl").onclick=e=>{const tip=()=>{const n=$("#dlTip");if(n){n.textContent="إذا ما نزلت الصورة: اضغط مطوّلاً على الصورة واختر «حفظ الصورة» أو «مشاركة» وأرسلها للقروب مباشرة.";n.style.color="#fff"}};
   if(!window.claude||!window.claude.use)return;e.preventDefault();(async()=>{try{const d=await window.claude.use("downloads");if(!d)return tip();const blob=await (await fetch(url)).blob();await d.save({filename:name+".png",data:blob})}catch(err){tip()}})()}}
 $("#boardImg").onclick=boardImage;
 
 /* ========== الإدارة ========== */
-let isAdmin=false;
+let isAdmin=false,authEmail="";const isOwner=()=>isAdmin==="owner";
 function route(){const a=location.hash==="#admin";document.body.classList.toggle("admin",a);if(a){window.scrollTo(0,0);renderAdmin()}}
 window.addEventListener("hashchange",route);
 $("#toSite").onclick=e=>{e.preventDefault();location.hash="predict"};
 $("#logout").onclick=async e=>{e.preventDefault();Store.demo?Store.logoutDemo():await Store.logout();location.hash=""};
-$("#loginF").onsubmit=async e=>{e.preventDefault();$("#lgM").textContent="";try{if(Store.demo)await Store.loginDemo();else await Store.login($("#lgE").value.trim(),$("#lgP").value)}catch(err){$("#lgM").textContent="بيانات الدخول غير صحيحة"}};
+let signMode=false;
+$("#lgMode").onclick=()=>{signMode=!signMode;$("#lgBtn").textContent=signMode?"إنشاء الحساب":"دخول";$("#lgMode").textContent=signMode?"عندي حساب، أبي أدخل":"مشرف مساعد جديد؟ أنشئ حسابك";$("#lgM").textContent=signMode?"بعد إنشاء الحساب، المشرف الرئيسي يفعّل إيميلك من الإدارة.":""};
+$("#lgOut").onclick=async()=>{await Store.logout()};
+$("#loginF").onsubmit=async e=>{e.preventDefault();$("#lgM").textContent="";const em=$("#lgE").value.trim(),pw=$("#lgP").value;try{if(Store.demo)await Store.loginDemo();else if(signMode){if(pw.length<6){$("#lgM").textContent="كلمة المرور ٦ أحرف على الأقل";return}await Store.signup(em,pw)}else await Store.login(em,pw)}catch(err){const c=err&&err.code||"";$("#lgM").textContent=c.includes("email-already")?"هذا الإيميل مسجّل، سجّل دخول":c.includes("weak")?"كلمة المرور ضعيفة":"بيانات الدخول غير صحيحة"}};
 $$("#atabs button").forEach(b=>b.onclick=()=>{$$("#atabs button").forEach(x=>x.classList.toggle("on",x===b));$$(".ap").forEach(p=>p.classList.toggle("on",p.id==="ap-"+b.dataset.t))});
 const tab=t=>$(`#atabs [data-t=${t}]`).click();
-function renderAdmin(){$("#loginBox").hidden=isAdmin;$("#adminBox").hidden=!isAdmin;if(!isAdmin){if(Store&&Store.demo)$("#lgM").textContent="وضع المعاينة: اضغط دخول مباشرة";return}
+function renderMods(){const L=$("#modList");if(!L)return;const ms=S.admins||[];L.innerHTML=ms.length?ms.map(a=>`<div class="tg"><span dir="ltr">${esc(a.id)}</span><button class="btn red sm" data-md="${esc(a.id)}">إزالة</button></div>`).join(""):`<p class="note">ما فيه مشرفين مساعدين للحين</p>`;
+ L.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>confirmBox("إزالة صلاحية "+b.dataset.md+"؟",()=>Store.del("admins",b.dataset.md)))}
+$("#modF").onsubmit=async e=>{e.preventDefault();const em=$("#modE").value.trim().toLowerCase();if(!em.includes("@"))return;try{await Store.put("admins",em,{at:"__now"});$("#modE").value="";$("#modM").className="msg ok";$("#modM").textContent="تمت الإضافة ✓"}catch(err){$("#modM").className="msg err";$("#modM").textContent="ما تمت الإضافة، تأكد إنك المشرف الرئيسي وإن قواعد الحماية محدّثة"}};
+function renderAdmin(){$("#loginBox").hidden=!!isAdmin;$("#adminBox").hidden=!isAdmin;$("#lgOut").hidden=!authEmail||!!isAdmin;$$("[data-t=mods]").forEach(b=>b.hidden=!isOwner());if(!isAdmin){if(Store&&Store.demo)$("#lgM").textContent="وضع المعاينة: اضغط دخول مباشرة";else if(authEmail){$("#lgM").textContent="حسابك "+authEmail+" لسا ما تفعّل كمشرف، اطلب من المشرف الرئيسي يضيفه."}return}
+ renderMods();
  const ms=S.matches.slice().sort((a,b)=>toMs(b.kickoff)-toMs(a.kickoff));const A=$("#ap-m");
  A.innerHTML=`<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b class="d">جدول مباريات الهلال المعتمد</b><div class="note">${ar(FIX.length)} مباريات حتى ${fD(new Date(FIX[FIX.length-1][0]+"T12:00:00+03:00").getTime())} — يضيف الناقص ويحدّث المواعيد بدون ما يلمس النتائج والتوقعات</div></div><button class="btn sm" id="fxSync">تحديث المباريات من الجدول</button></div>`+(ms.length?ms.map(m=>{const s=state(m);return `<div class="card"><div class="mrow"><div><div class="t">${esc(m.home)} × ${esc(m.away)} ${m.hidden?'<span class="pill off">مخفية</span>':""}</div>
   <div class="s">${esc(m.comp||"")} | ${fD(toMs(m.kickoff))} ${fT(toMs(m.kickoff))} | ${ar(cnt(m.id))} توقّع</div><div style="margin-top:6px">${stLabel(s,m)}</div></div>
@@ -627,7 +698,9 @@ function renderAdmin(){$("#loginBox").hidden=isAdmin;$("#adminBox").hidden=!isAd
  A.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>editPred(b.dataset.ep));
  const st=S.settings;$("#sfS").value=st.season||"";$("#sfX").value=ar(st.exact??3);$("#sfO").value=ar(st.outcome??1);$("#sfH").value=String(st.openH||24);
  const p=S.posts.find(x=>x.id==="main")||{};if(document.activeElement?.closest?.("#pf2")==null){$("#poT").value=p.title||"";$("#poB").value=p.body||"";$("#poOn").checked=!!p.active}
- $("#lgList").innerHTML=S.legacy.length?`<table class="tbl"><thead><tr><th>الاسم</th><th class="n">نقاط</th><th class="n">دقيقة</th><th class="n">مشاركات</th><th></th></tr></thead><tbody>${S.legacy.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${ar(l.pts)}</td><td class="n">${ar(l.ex)}</td><td class="n">${ar(l.gp)}</td><td class="n"><button class="btn ghost sm" data-le="${esc(l.id)}">تعديل</button> <button class="btn red sm" data-ld="${esc(l.id)}">حذف</button></td></tr>`).join("")}</tbody></table>`:`<p class="note">لا توجد نقاط سابقة</p>`;
+ const seedBtn=S.legacy.length?"":`<div class="card" style="margin-bottom:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b class="d">نقاط ملك التوقعات السابقة</b><div class="note">${ar(SEED_LEGACY.length)} عضو جاهزين للإضافة بضغطة</div></div><button class="btn sm" id="seedLg">إضافة النقاط السابقة</button></div>`;
+ $("#lgList").innerHTML=seedBtn+(S.legacy.length?`<table class="tbl"><thead><tr><th>الاسم</th><th class="n">نقاط</th><th class="n">دقيقة</th><th class="n">مشاركات</th><th></th></tr></thead><tbody>${S.legacy.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${ar(l.pts)}</td><td class="n">${ar(l.ex)}</td><td class="n">${ar(l.gp)}</td><td class="n"><button class="btn ghost sm" data-le="${esc(l.id)}">تعديل</button> <button class="btn red sm" data-ld="${esc(l.id)}">حذف</button></td></tr>`).join("")}</tbody></table>`:`<p class="note">لا توجد نقاط سابقة</p>`);
+ const sb=$("#seedLg");if(sb)sb.onclick=async()=>{sb.disabled=true;sb.textContent="جاري الإضافة…";for(const [i,[n,p]] of SEED_LEGACY.entries()){await Store.put("legacy","lg"+String(i).padStart(2,"0"),{name:n,phone:"",pid:"",pts:p,ex:0,gp:0})}};
  $$("[data-ld]").forEach(b=>b.onclick=()=>confirmBox("حذف النقاط السابقة لهذا العضو؟",()=>Store.del("legacy",b.dataset.ld)));
  $$("[data-le]").forEach(b=>b.onclick=()=>{const l=S.legacy.find(x=>x.id===b.dataset.le);$("#lfId").value=l.id;$("#lfN").value=l.name;$("#lfPh").value=l.phone?"0"+l.phone:"";$("#lfP").value=ar(l.pts);$("#lfX").value=ar(l.ex);$("#lfG").value=ar(l.gp)})}
 function confirmBox(q,fn){openMod(`<h3>${esc(q)}</h3><div class="tools" style="margin-top:16px"><button class="btn red" id="cfY">نعم</button><button class="btn ghost" data-close>إلغاء</button></div>`);$("#cfY").onclick=()=>{closeMod();fn()}}
@@ -675,7 +748,7 @@ let t0;const R=()=>{clearTimeout(t0);t0=setTimeout(renderAll,40)};
  Store.watch("matches",d=>{S.matches=d;R()});Store.watch("preds",d=>{S.preds=d;R()});Store.watch("legacy",d=>{S.legacy=d;R()});
  Store.watch("settings",d=>{const m=d.find(x=>x.id==="main");if(m)S.settings={...S.settings,...m};R()});
  let postShown=false;Store.watch("posts",d=>{S.posts=d;if(!postShown&&!location.hash.includes("admin")){postShown=true;setTimeout(()=>showPost(),600)}});
- Store.onAuth(a=>{isAdmin=a;if(a&&!Store.demo)setTimeout(async()=>{if(!S.matches.length){for(const f of FIX){const d=fxDoc(f);const {id,...rest}=d;try{await Store.put("matches",id,rest)}catch(e){console.warn(e)}}}},2500);if(a)Store.watch("phones",d=>{S.phones=d;R()});route();R()});
+ Store.onAuth((a,em)=>{isAdmin=a;authEmail=em||"";if(a==="owner")Store.watch("admins",d=>{S.admins=d;R()});if(a==="owner"&&!Store.demo)setTimeout(async()=>{if(!S.legacy.length){for(const [i,[n,p]] of SEED_LEGACY.entries()){try{await Store.put("legacy","lg"+String(i).padStart(2,"0"),{name:n,phone:"",pid:"",pts:p,ex:0,gp:0})}catch(e){}}}if(!S.matches.length){for(const f of FIX){const d=fxDoc(f);const {id,...rest}=d;try{await Store.put("matches",id,rest)}catch(e){console.warn(e)}}}},2500);if(a)Store.watch("phones",d=>{S.phones=d;R()});route();R()});
  route();setInterval(()=>{if(!busy())renderOpen()},60000)})();
 }
 </script>
