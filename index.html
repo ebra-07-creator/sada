@@ -300,6 +300,13 @@ details.res summary{font-size:13.5px}
 footer{font-size:12px}
 .empty{font-size:14px;padding:24px 10px}
 @media(max-width:600px){body.admin .brand{display:none}body.admin .top .nav a{padding:8px 10px;font-size:14px}}
+.lgl{display:grid;gap:6px}
+.lgr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 10px 8px 8px;border-radius:13px;background:#070B16;border:1px solid rgba(205,214,232,.1)}
+.lgn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgp{font:800 16px Alexandria;white-space:nowrap}.lgp small{font:500 11px "IBM Plex Sans Arabic";color:var(--mute)}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(214,222,236,.25);background:rgba(230,236,246,.06);cursor:pointer;font-size:15px}
+.ib.del{color:#FF8FA0;border-color:rgba(255,107,125,.35)}
+#ap-legacy .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -700,7 +707,7 @@ function renderAdmin(){$("#loginBox").hidden=!!isAdmin;$("#adminBox").hidden=!is
  const st=S.settings;$("#sfS").value=st.season||"";$("#sfX").value=ar(st.exact??3);$("#sfO").value=ar(st.outcome??1);$("#sfH").value=String(st.openH||24);
  const p=S.posts.find(x=>x.id==="main")||{};if(document.activeElement?.closest?.("#pf2")==null){$("#poT").value=p.title||"";$("#poB").value=p.body||"";$("#poOn").checked=!!p.active}
  const seedBtn=S.legacy.length?"":`<div class="card" style="margin-bottom:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b class="d">نقاط ملك التوقعات السابقة</b><div class="note">${ar(SEED_LEGACY.length)} عضو جاهزين للإضافة بضغطة</div></div><button class="btn sm" id="seedLg">إضافة النقاط السابقة</button></div>`;
- $("#lgList").innerHTML=seedBtn+(S.legacy.length?`<table class="tbl"><thead><tr><th>الاسم</th><th class="n">نقاط</th><th class="n">دقيقة</th><th class="n">مشاركات</th><th></th></tr></thead><tbody>${S.legacy.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${ar(l.pts)}</td><td class="n">${ar(l.ex)}</td><td class="n">${ar(l.gp)}</td><td class="n"><button class="btn ghost sm" data-le="${esc(l.id)}">تعديل</button> <button class="btn red sm" data-ld="${esc(l.id)}">حذف</button></td></tr>`).join("")}</tbody></table>`:`<p class="note">لا توجد نقاط سابقة</p>`);
+ $("#lgList").innerHTML=seedBtn+(S.legacy.length?`<div class="lgl">${S.legacy.slice().sort((x,y)=>(+y.pts||0)-(+x.pts||0)).map(l=>`<div class="lgr"><span class="lgn">${esc(l.name)}</span><span class="lgp">${ar(l.pts)} <small>نقطة</small></span><button class="ib" data-le="${esc(l.id)}" aria-label="تعديل">✎</button><button class="ib del" data-ld="${esc(l.id)}" aria-label="حذف">✕</button></div>`).join("")}</div>`:`<p class="note">لا توجد نقاط سابقة</p>`);
  const sb=$("#seedLg");if(sb)sb.onclick=async()=>{sb.disabled=true;sb.textContent="جاري الإضافة…";for(const [i,[n,p]] of SEED_LEGACY.entries()){await Store.put("legacy","lg"+String(i).padStart(2,"0"),{name:n,phone:"",pid:"",pts:p,ex:0,gp:0})}};
  $$("[data-ld]").forEach(b=>b.onclick=()=>confirmBox("حذف النقاط السابقة لهذا العضو؟",()=>Store.del("legacy",b.dataset.ld)));
  $$("[data-le]").forEach(b=>b.onclick=()=>{const l=S.legacy.find(x=>x.id===b.dataset.le);$("#lfId").value=l.id;$("#lfN").value=l.name;$("#lfPh").value=l.phone?"0"+l.phone:"";$("#lfP").value=ar(l.pts);$("#lfX").value=ar(l.ex);$("#lfG").value=ar(l.gp)})}
